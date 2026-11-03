@@ -22,10 +22,10 @@ export default function QuestionScreen({ questions, index, question, picked, log
   return (
     <section className={`${SCREEN} bg-gq-cream`} aria-labelledby="gq-q-title">
       <SideBorder />
-      <div className="flex min-w-0 flex-auto flex-col gap-5 px-5 pt-5 pb-[max(28px,env(safe-area-inset-bottom))]">
-        <img className="-mb-1.5 block h-auto w-[170px]" src={logoSrc} alt="Afluentes" />
+      <div className="flex min-w-0 flex-auto flex-col gap-5 px-5 pt-5 pb-[max(28px,env(safe-area-inset-bottom))] md:px-8 md:pt-6">
+        <img className="-mb-1.5 block h-auto w-[170px] md:w-[200px]" src={logoSrc} alt="Afluentes" />
         <div className="flex w-full items-center justify-between">
-          <span className="text-sm font-semibold text-gq-blue">
+          <span className="text-sm font-semibold text-gq-blue md:text-base">
             {UI.counter(index + 1, total)}
           </span>
           {tools}
@@ -38,12 +38,15 @@ export default function QuestionScreen({ questions, index, question, picked, log
           ref={headingRef}
           tabIndex={-1}
           key={question.id}
-          className="mt-1 mb-0 animate-gq-in text-[clamp(20px,5.9vw,26px)] leading-[1.22] font-extrabold text-pretty text-gq-blue focus:outline-none"
+          className="mt-1 mb-0 animate-gq-in text-[clamp(20px,3.6vw,30px)] leading-[1.22] font-extrabold text-pretty text-gq-blue focus:outline-none"
         >
           {question.prompt}
         </h1>
 
-        <div className="mt-1 grid grid-cols-2 gap-3" role="group" aria-label={UI.options}>
+        {/* Largura limitada pela altura da tela para as alternativas caberem sem rolagem */}
+        <div
+          className="mx-auto mt-1 grid w-full max-w-[max(260px,calc(100dvh-380px))] grid-cols-2 gap-3 md:max-w-[calc(100dvh-400px)] md:gap-4 md:landscape:max-w-[calc((100dvh-380px)*4)] md:landscape:grid-cols-4"
+          role="group" aria-label={UI.options}>
           {question.options.map((opt, i) => (
             <OptionCard
               key={`${question.id}-${i}`}
@@ -58,11 +61,11 @@ export default function QuestionScreen({ questions, index, question, picked, log
 
         <div className="mt-auto flex min-h-14 items-center justify-between gap-3" aria-live="polite">
           {!revealed ? (
-            <p className="mx-auto my-0 text-center text-sm text-[#4A4238]">{UI.hint}</p>
+            <p className="mx-auto my-0 text-center text-sm text-[#4A4238] md:text-base">{UI.hint}</p>
           ) : (
             <>
               <p
-                className={`m-0 animate-gq-pop font-display text-[32px] leading-none font-normal tracking-[.01em] ${
+                className={`m-0 animate-gq-pop font-display text-[32px] leading-none font-normal tracking-[.01em] md:text-[40px] ${
                   isRight ? "text-gq-green" : "text-gq-red-2"
                 }`}
               >
@@ -70,7 +73,7 @@ export default function QuestionScreen({ questions, index, question, picked, log
               </p>
               <button
                 type="button"
-                className={`flex h-13 shrink-0 animate-gq-in-late cursor-pointer items-center gap-2 rounded-full border-none bg-gq-blue px-[22px] font-body text-base font-extrabold text-white ${FOCUS}`}
+                className={`flex h-13 shrink-0 animate-gq-in-late cursor-pointer items-center gap-2 rounded-full border-none bg-gq-blue px-[22px] font-body text-base font-extrabold text-white md:h-14 md:px-7 md:text-lg ${FOCUS}`}
                 onClick={onNext}
                 autoFocus
               >

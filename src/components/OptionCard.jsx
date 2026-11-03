@@ -34,7 +34,7 @@ export default function OptionCard({ option, letter, delay, state, onClick }) {
     >
       <span
         className={`relative grid w-full place-items-center overflow-hidden ${caption ? "aspect-[4/3]" : "aspect-square"} ${
-          contain ? "px-1 pt-[34px] pb-1" : ""
+          contain ? "px-1 pt-[34px] pb-1 md:pt-[42px]" : ""
         } ${MEDIA_STATE_CLASS[state]}`}
       >
         {isImage ? (
@@ -49,7 +49,7 @@ export default function OptionCard({ option, letter, delay, state, onClick }) {
           />
         ) : (
           <span
-            className={`text-[clamp(56px,17vw,80px)] leading-none font-extrabold transition-colors duration-[450ms] ${
+            className={`text-[clamp(56px,10vw,100px)] leading-none font-extrabold transition-colors duration-[450ms] ${
               faded ? "text-[#9C958B]" : "text-gq-red"
             }`}
           >
@@ -59,13 +59,13 @@ export default function OptionCard({ option, letter, delay, state, onClick }) {
       </span>
       {caption && (
         <span
-          className={`mt-1.5 text-center text-base font-extrabold transition-colors duration-[450ms] ${faded ? "text-[#9C958B]" : ""}`}
+          className={`mt-1.5 text-center text-base font-extrabold md:text-lg transition-colors duration-[450ms] ${faded ? "text-[#9C958B]" : ""}`}
         >
           {caption}
         </span>
       )}
       <span
-        className={`absolute top-0 left-0 grid size-[34px] place-items-center font-[Georgia,serif] text-[22px] font-bold text-white transition-colors duration-300 ${
+        className={`absolute top-0 left-0 grid size-[34px] place-items-center font-[Georgia,serif] text-[22px] font-bold md:size-[42px] md:text-[26px] text-white transition-colors duration-300 ${
           state === "correct" ? "bg-gq-green" : faded ? "bg-gq-red-2" : "bg-gq-blue"
         }`}
         aria-hidden="true"
@@ -74,7 +74,7 @@ export default function OptionCard({ option, letter, delay, state, onClick }) {
       </span>
       {(state === "correct" || state === "wrong") && (
         <span
-          className={`absolute top-2 right-2 grid size-[34px] animate-gq-pop-spring place-items-center rounded-full text-white ${
+          className={`absolute top-2 right-2 grid size-[34px] animate-gq-pop-spring md:size-[42px] md:[&_svg]:size-6 place-items-center rounded-full text-white ${
             state === "correct" ? "bg-gq-green" : "bg-gq-red-2"
           }`}
           aria-hidden="true"

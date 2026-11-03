@@ -8,7 +8,7 @@ const STYLE = { backgroundImage: `url("data:image/svg+xml,${BORDER_SVG}")` };
 export default function SideBorder({ flip = false }) {
   return (
     <div
-      className={`w-4 flex-[0_0_16px] bg-size-[16px_24px] bg-repeat-y ${flip ? "-scale-x-100" : ""}`}
+      className={`w-4 flex-[0_0_16px] bg-size-[16px_24px] bg-repeat-y md:w-6 md:flex-[0_0_24px] md:bg-size-[24px_36px] ${flip ? "-scale-x-100" : ""}`}
       style={STYLE}
       aria-hidden="true"
     />

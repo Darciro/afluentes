@@ -23,19 +23,19 @@ export default function StartScreen({ videoSrc, posterSrc, logoSrc, onStart, too
       />
       <div className={STACK}>
         <div className="flex w-full items-center justify-end">{tools}</div>
-        <img className="mt-5 h-auto w-[min(280px,72%)]" src={logoSrc} alt="Afluentes" fetchPriority="high" />
-        <p className="mt-2 mb-0 text-[10px] tracking-[.18em] uppercase opacity-90">Sideelver – Amazonasfondets veier og historier</p>
+        <img className="mt-5 h-auto w-[min(280px,72%)] md:w-[340px]" src={logoSrc} alt="Afluentes" fetchPriority="high" />
+        <p className="mt-2 mb-0 text-[10px] tracking-[.18em] uppercase opacity-90 md:text-xs">Sideelver – Amazonasfondets veier og historier</p>
         <div className={GROW} />
         <h1
           id="gq-start-title"
           ref={headingRef}
           tabIndex={-1}
-          className="m-0 font-display text-[clamp(44px,13vw,60px)] leading-[.95] font-normal tracking-[.01em] text-balance focus:outline-none"
+          className="m-0 font-display text-[clamp(44px,8vw,72px)] leading-[.95] font-normal tracking-[.01em] text-balance focus:outline-none"
         >
           {UI.startTitle}
         </h1>
-        <p className="mt-3.5 mb-0 max-w-[300px] text-lg leading-[1.35]">{UI.startSub}</p>
-        <button type="button" className={`${CTA} mt-8 text-[34px]`} onClick={onStart}>
+        <p className="mt-3.5 mb-0 max-w-[300px] text-lg leading-[1.35] md:max-w-[440px] md:text-[21px]">{UI.startSub}</p>
+        <button type="button" className={`${CTA} mt-8 text-[34px] md:mt-10 md:text-[40px]`} onClick={onStart}>
           {UI.play}
         </button>
       </div>

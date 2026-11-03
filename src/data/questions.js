@@ -17,7 +17,7 @@ const QUIZ_ASSETS = "/quiz-assets";
  * O service worker guarda as fotos por URL por 1 ano (CacheFirst): ao trocar uma foto
  * mantendo o nome do arquivo, aumente este número para os aparelhos baixarem a nova.
  */
-const QUIZ_ASSETS_VERSION = 2;
+const QUIZ_ASSETS_VERSION = 3;
 
 /*
  * Opções: foto ("cover"), mapa/bandeira ("contain", inteira, sem corte, com legenda opcional)

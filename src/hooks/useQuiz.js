@@ -31,6 +31,14 @@ export function useQuiz(questions, sfx) {
     trackStart(questions.length);
   };
 
+  /** Volta para a tela inicial (o próximo "Jogar" reinicia o quiz). */
+  const restart = () => {
+    setIndex(0);
+    setPicked(null);
+    setAnswers([]);
+    setPhase("start");
+  };
+
   const choose = (i) => {
     if (picked !== null) return;
     const ok = i === question.correct;
@@ -57,5 +65,5 @@ export function useQuiz(questions, sfx) {
     if (isTopTier(score)) sfx.fanfare();
   };
 
-  return { phase, index, question, picked, answers, score, start, choose, next };
+  return { phase, index, question, picked, answers, score, start, restart, choose, next };
 }

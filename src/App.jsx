@@ -34,7 +34,7 @@ export default function App({
   const tools = <SoundToggle on={sound} onToggle={toggleSound} />;
 
   return (
-    <div className="flex min-h-dvh justify-center bg-gq-night font-body text-gq-ink [-webkit-tap-highlight-color:transparent] min-[481px]:items-center min-[481px]:py-6">
+    <div className="flex min-h-dvh bg-gq-night font-body text-gq-ink [-webkit-tap-highlight-color:transparent]">
       {quiz.phase === "start" && (
         <StartScreen
           videoSrc={videoSrc}
@@ -65,7 +65,7 @@ export default function App({
           answers={quiz.answers}
           posterSrc={posterSrc}
           logoSrc={logoSrc}
-          onRestart={quiz.start}
+          onRestart={quiz.restart}
           tools={tools}
         />
       )}
