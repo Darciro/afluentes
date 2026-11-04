@@ -1,5 +1,6 @@
 import { useState } from "react";
 import QuestionScreen from "./components/QuestionScreen";
+import LangSwitch from "./components/LangSwitch";
 import ResultScreen from "./components/ResultScreen";
 import SoundToggle from "./components/SoundToggle";
 import StartScreen from "./components/StartScreen";
@@ -31,7 +32,13 @@ export default function App({
     setSound((s) => !s);
   };
 
-  const tools = <SoundToggle on={sound} onToggle={toggleSound} />;
+  // Idioma + som: seletor por extenso na tela inicial, compacto (NO | EN) nas internas
+  const tools = (
+    <div className="flex items-center gap-2">
+      <LangSwitch variant="compact" />
+      <SoundToggle on={sound} onToggle={toggleSound} />
+    </div>
+  );
 
   return (
     <div className="flex min-h-dvh bg-gq-night font-body text-gq-ink [-webkit-tap-highlight-color:transparent]">
@@ -41,7 +48,12 @@ export default function App({
           posterSrc={posterSrc}
           logoSrc={logoSrc}
           onStart={start}
-          tools={<SoundToggle on={sound} onToggle={toggleSound} dark />}
+          tools={
+            <>
+              <LangSwitch variant="full" />
+              <SoundToggle on={sound} onToggle={toggleSound} dark />
+            </>
+          }
         />
       )}
 

@@ -1,5 +1,5 @@
 import { LETTERS } from "../data/questions";
-import { UI } from "../data/strings";
+import { useLang } from "../i18n/useLang";
 import { useFocusOnChange } from "../hooks/useFocusOnChange";
 import { FOCUS, SCREEN } from "../styles/classes";
 import { ArrowIcon } from "./icons";
@@ -14,6 +14,7 @@ function optionState(i, picked, correct) {
 }
 
 export default function QuestionScreen({ questions, index, question, picked, logoSrc, onChoose, onNext, tools }) {
+  const { t, tx } = useLang();
   const headingRef = useFocusOnChange(index);
   const total = questions.length;
   const revealed = picked !== null;
@@ -26,7 +27,7 @@ export default function QuestionScreen({ questions, index, question, picked, log
         <img className="-mb-1.5 block h-auto w-[170px] md:w-[200px]" src={logoSrc} alt="Afluentes" />
         <div className="flex w-full items-center justify-between">
           <span className="text-sm font-semibold text-gq-blue md:text-base">
-            {UI.counter(index + 1, total)}
+            {t.counter(index + 1, total)}
           </span>
           {tools}
         </div>
@@ -40,13 +41,13 @@ export default function QuestionScreen({ questions, index, question, picked, log
           key={question.id}
           className="mt-1 mb-0 animate-gq-in text-[clamp(20px,3.6vw,30px)] leading-[1.22] font-extrabold text-pretty text-gq-blue focus:outline-none"
         >
-          {question.prompt}
+          {tx(question.prompt)}
         </h1>
 
         {/* Largura limitada pela altura da tela para as alternativas caberem sem rolagem */}
         <div
           className="mx-auto mt-1 grid w-full max-w-[max(260px,calc(100dvh-380px))] grid-cols-2 gap-3 md:max-w-[calc(100dvh-400px)] md:gap-4 md:landscape:max-w-[calc((100dvh-380px)*4)] md:landscape:grid-cols-4"
-          role="group" aria-label={UI.options}>
+          role="group" aria-label={t.options}>
           {question.options.map((opt, i) => (
             <OptionCard
               key={`${question.id}-${i}`}
@@ -61,7 +62,7 @@ export default function QuestionScreen({ questions, index, question, picked, log
 
         <div className="mt-auto flex min-h-14 items-center justify-between gap-3" aria-live="polite">
           {!revealed ? (
-            <p className="mx-auto my-0 text-center text-sm text-[#4A4238] md:text-base">{UI.hint}</p>
+            <p className="mx-auto my-0 text-center text-sm text-[#4A4238] md:text-base">{t.hint}</p>
           ) : (
             <>
               <p
@@ -69,7 +70,7 @@ export default function QuestionScreen({ questions, index, question, picked, log
                   isRight ? "text-gq-green" : "text-gq-red-2"
                 }`}
               >
-                {isRight ? UI.correct : UI.wrong}
+                {isRight ? t.correct : t.wrong}
               </p>
               <button
                 type="button"
@@ -77,7 +78,7 @@ export default function QuestionScreen({ questions, index, question, picked, log
                 onClick={onNext}
                 autoFocus
               >
-                {index + 1 >= total ? UI.seeResult : UI.next} <ArrowIcon />
+                {index + 1 >= total ? t.seeResult : t.next} <ArrowIcon />
               </button>
             </>
           )}

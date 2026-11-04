@@ -119,8 +119,8 @@ const perguntas = Array.from({ length: totalQuestions }, (_, i) => {
 const faixas = RESULT_TIERS.toSorted((a, b) => a.min - b.min).map((t, i, arr) => ({
   min: t.min,
   max: i < arr.length - 1 ? arr[i + 1].min - 1 : totalQuestions,
-  titulo: t.title,
-  mensagem: t.message,
+  titulo: t.title.no,
+  mensagem: t.message.no,
 }));
 
 const distribuicaoPontuacao = Array.from(

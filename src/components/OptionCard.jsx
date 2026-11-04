@@ -1,4 +1,4 @@
-import { UI } from "../data/strings";
+import { useLang } from "../i18n/useLang";
 import { FOCUS } from "../styles/classes";
 import { CheckIcon, XIcon } from "./icons";
 
@@ -15,13 +15,14 @@ const MEDIA_STATE_CLASS = {
  * @param {"idle" | "correct" | "wrong" | "muted"} state
  */
 export default function OptionCard({ option, letter, delay, state, onClick }) {
+  const { t, tx } = useLang();
   const idle = state === "idle";
   const faded = state === "wrong" || state === "muted";
   const isImage = option.kind === "image";
   const contain = isImage && option.fit === "contain";
-  const caption = option.caption;
-  const name = caption ?? option.alt ?? option.text;
-  const suffix = state === "correct" ? ` — ${UI.isCorrect}` : state === "wrong" ? ` — ${UI.yourAnswer}` : "";
+  const caption = tx(option.caption);
+  const name = caption ?? tx(option.alt) ?? option.text;
+  const suffix = state === "correct" ? ` — ${t.isCorrect}` : state === "wrong" ? ` — ${t.yourAnswer}` : "";
 
   return (
     <button
