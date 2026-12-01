@@ -27,10 +27,10 @@ export default defineConfig(({ mode }) => ({
       registerType: 'autoUpdate',
       includeAssets: ['favicon/favicon.svg', 'favicon/favicon.ico', 'favicon/apple-touch-icon.png'],
       manifest: {
-        name: 'Afluentes — Bli en vokter av Amazonas',
+        name: 'Afluentes — Venha ser um guardião da Amazônia',
         short_name: 'Afluentes',
-        description: 'Ta quizen og se om du er klar.',
-        lang: 'nb',
+        description: 'Responda o quiz e veja se está preparado.',
+        lang: 'pt-BR',
         start_url: '/',
         scope: '/',
         display: 'fullscreen',

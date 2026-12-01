@@ -32,7 +32,7 @@ export default function App({
     setSound((s) => !s);
   };
 
-  // Idioma + som: seletor por extenso na tela inicial, compacto (NO | EN) nas internas
+  // Idioma + som: seletor por extenso na tela inicial, compacto (PT | EN) nas internas
   const tools = (
     <div className="flex items-center gap-2">
       <LangSwitch variant="compact" />

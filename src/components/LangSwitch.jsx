@@ -4,7 +4,7 @@ import { FOCUS } from "../styles/classes";
 
 /**
  * Seletor de idioma (layout aprovado).
- * @param {"full" | "compact"} variant "full" = nomes por extenso (tela inicial, fundo escuro); "compact" = NO | EN.
+ * @param {"full" | "compact"} variant "full" = nomes por extenso (tela inicial, fundo escuro); "compact" = PT | EN.
  */
 export default function LangSwitch({ variant = "compact" }) {
   const { lang, setLang } = useLang();

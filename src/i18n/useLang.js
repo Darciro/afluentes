@@ -5,7 +5,7 @@ export const LangContext = createContext(null);
 
 /**
  * `t`: textos da interface no idioma atual.
- * `tx`: escolhe o idioma de um texto do conteúdo ({ no, en }); strings simples passam direto.
+ * `tx`: escolhe o idioma de um texto do conteúdo ({ pt, en }); strings simples passam direto.
  */
 export function useLang() {
   const { lang, setLang } = useContext(LangContext);

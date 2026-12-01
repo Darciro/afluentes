@@ -1,39 +1,39 @@
-/* Idiomas do quiz: norueguês (bokmål, padrão) e inglês. */
+/* Idiomas do quiz: português (padrão) e inglês. */
 
-export const LANGS = ["no", "en"];
+export const LANGS = ["pt", "en"];
 
-export const DEFAULT_LANG = "no";
+export const DEFAULT_LANG = "pt";
 
 export const LANG_META = {
-  no: { name: "Norsk", short: "NO", htmlLang: "nb" },
+  pt: { name: "Português", short: "PT", htmlLang: "pt-BR" },
   en: { name: "English", short: "EN", htmlLang: "en" },
 };
 
 /** Rótulo do seletor nas duas línguas: quem procura o seletor ainda não escolheu. */
-export const LANG_GROUP_LABEL = "Språk / Language";
+export const LANG_GROUP_LABEL = "Idioma / Language";
 
-/** Textos da interface. */
+/** Textos da interface (documento "quiz-portugues"). */
 export const UI = {
-  no: {
-    docTitle: "Afluentes — Bli en vokter av Amazonas",
-    tagline: "Sideelver – Amazonasfondets veier og historier",
-    startTitle: "Bli en vokter av Amazonas!",
-    startSub: "Ta quizen og se om du er klar.",
-    play: "Spill",
-    playAgain: "Spill igjen",
-    counter: (n, total) => `Spørsmål ${n} av ${total}`,
-    hint: "Trykk på bildet du tror er riktig.",
-    options: "Svaralternativer",
-    correct: "Riktig!",
-    wrong: "Feil svar",
-    next: "Neste",
-    seeResult: "Se resultatet",
-    isCorrect: "riktig svar",
-    yourAnswer: "ditt svar",
-    scoreA: "Du fikk",
-    scoreB: (score, total) => `${score} av ${total}`,
-    soundOn: "Slå på lyd",
-    soundOff: "Slå av lyd",
+  pt: {
+    docTitle: "Afluentes — Venha ser um guardião da Amazônia",
+    tagline: "Afluentes – Caminhos e histórias do Fundo Amazônia",
+    startTitle: "Venha ser um guardião da Amazônia",
+    startSub: "Responda o quiz e veja se está preparado.",
+    play: "Jogar",
+    playAgain: "Jogar de novo",
+    counter: (n, total) => `Pergunta ${n} de ${total}`,
+    hint: "Toque na resposta que você acha correta.",
+    options: "Alternativas",
+    correct: "Acertou!",
+    wrong: "Não foi dessa vez",
+    next: "Próxima",
+    seeResult: "Ver resultado",
+    isCorrect: "resposta certa",
+    yourAnswer: "sua resposta",
+    scoreA: "Você acertou",
+    scoreB: (score, total) => `${score} de ${total}`,
+    soundOn: "Ligar o som",
+    soundOff: "Desligar o som",
   },
   en: {
     docTitle: "Afluentes — Become a Guardian of the Amazon",
@@ -43,7 +43,7 @@ export const UI = {
     play: "Play",
     playAgain: "Play again",
     counter: (n, total) => `Question ${n} of ${total}`,
-    hint: "Tap the picture you think is right.",
+    hint: "Tap the answer you think is right.",
     options: "Answer options",
     correct: "Correct!",
     wrong: "Wrong answer",
@@ -61,8 +61,8 @@ export const UI = {
 const isLang = (l) => LANGS.includes(l);
 
 /**
- * Idioma inicial: ?lang=no|en na URL → `fallback` (norueguês).
- * A escolha não é salva: no totem, cada visitante começa em norueguês.
+ * Idioma inicial: ?lang=pt|en na URL → `fallback` (português).
+ * A escolha não é salva: no totem, cada visitante começa em português.
  */
 export function detectLang(fallback = DEFAULT_LANG) {
   if (typeof window === "undefined") return fallback;

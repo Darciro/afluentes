@@ -23,16 +23,16 @@ const { DEFAULT_QUESTIONS, RESULT_TIERS } = await import("../src/data/questions.
 
 /** Rótulos curtos para os gráficos, pelo id da pergunta (sem rótulo, usa o id). */
 const TITULOS = {
-  mapa: "Mapa",
+  estados: "Estados da Amazônia Legal",
   ccpi: "Cooperação policial",
-  noruegas: "Quantas Noruegas",
-  arara: "Arara",
+  territorio: "Território ocupado",
+  gestor: "Gestor do Fundo",
   acai: "Açaí",
-  apex: "Produtos (ApexBrasil)",
+  borracha: "Borracha",
   povos: "Povos indígenas",
   babacu: "Babaçu",
   barcos: "Barcos",
-  fundo: "Fundo Amazônia",
+  giz: "GIZ (Alemanha)",
 };
 
 const projectId = process.env.VITE_FIREBASE_PROJECT_ID;
@@ -55,7 +55,9 @@ function credential() {
   const keyFile =
     process.env.FIREBASE_SERVICE_ACCOUNT ||
     process.env.GOOGLE_APPLICATION_CREDENTIALS ||
-    readdirSync(".").find((f) => /-firebase-adminsdk-.*\.json$/.test(f));
+    // O console nomeia a chave como <projectId>-firebase-adminsdk-…json: com chaves de
+    // mais de um projeto na raiz (Noruega e Brasil), usa a do projeto do .env.local
+    readdirSync(".").find((f) => f.startsWith(`${projectId}-firebase-adminsdk-`) && f.endsWith(".json"));
   if (keyFile) {
     if (!existsSync(keyFile)) {
       console.error(`Chave de serviço não encontrada: ${keyFile}`);
@@ -119,8 +121,8 @@ const perguntas = Array.from({ length: totalQuestions }, (_, i) => {
 const faixas = RESULT_TIERS.toSorted((a, b) => a.min - b.min).map((t, i, arr) => ({
   min: t.min,
   max: i < arr.length - 1 ? arr[i + 1].min - 1 : totalQuestions,
-  titulo: t.title.no,
-  mensagem: t.message.no,
+  titulo: t.title.pt,
+  mensagem: t.message.pt,
 }));
 
 const distribuicaoPontuacao = Array.from(

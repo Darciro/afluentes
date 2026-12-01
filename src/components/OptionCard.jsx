@@ -11,7 +11,7 @@ const MEDIA_STATE_CLASS = {
 };
 
 /**
- * Uma alternativa: foto, mapa/bandeira (com legenda opcional) ou número.
+ * Uma alternativa: foto, bandeira (com legenda), logotipo (sobre fundo branco) ou número.
  * @param {"idle" | "correct" | "wrong" | "muted"} state
  */
 export default function OptionCard({ option, letter, delay, state, onClick }) {
@@ -35,7 +35,11 @@ export default function OptionCard({ option, letter, delay, state, onClick }) {
     >
       <span
         className={`relative grid w-full place-items-center overflow-hidden ${caption ? "aspect-[4/3]" : "aspect-square"} ${
-          contain ? "px-1 pt-[34px] pb-1 md:pt-[42px]" : ""
+          option.plate
+            ? "bg-white px-3 pt-[42px] pb-3 md:px-4 md:pt-[52px] md:pb-4"
+            : contain
+              ? "px-1 pt-[34px] pb-1 md:pt-[42px]"
+              : ""
         } ${MEDIA_STATE_CLASS[state]}`}
       >
         {isImage ? (
