@@ -34,7 +34,7 @@ export default function OptionCard({ option, letter, delay, state, onClick }) {
       aria-label={`${letter.toUpperCase()}: ${name}${suffix}`}
     >
       <span
-        className={`relative grid w-full place-items-center overflow-hidden ${caption ? "aspect-[4/3]" : "aspect-square"} ${
+        className={`relative grid w-full grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] place-items-center overflow-hidden ${caption ? "aspect-[4/3]" : "aspect-square"} ${
           option.plate
             ? "bg-white px-3 pt-[42px] pb-3 md:px-4 md:pt-[52px] md:pb-4"
             : contain
