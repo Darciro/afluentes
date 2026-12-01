@@ -20,7 +20,7 @@ const QUIZ_ASSETS = "/quiz-assets";
 const QUIZ_ASSETS_VERSION = 4;
 
 /*
- * Opções: foto ("cover"), bandeira ("contain", inteira, sem corte, com legenda), logotipo
+ * Opções: foto ("cover"), bandeira ("flag": moldura 3:2 igual para todas, com legenda), logotipo
  * (inteiro sobre fundo branco) ou um número/texto grande. Textos no formato { pt, en } (ver src/i18n).
  * `alt` é o nome lido pelo leitor de tela; a legenda aparece na tela.
  */
@@ -31,7 +31,7 @@ const img = (file, pt, en, extra = {}) => ({
   fit: "cover",
   ...extra,
 });
-const flag = (file, pt, en) => img(file, pt, en, { fit: "contain", caption: { pt, en } });
+const flag = (file, pt, en) => img(file, pt, en, { fit: "flag", caption: { pt, en } });
 const logo = (file, pt, en) => img(file, pt, en, { fit: "contain", plate: true });
 const num = (n) => ({ kind: "text", text: n, alt: n });
 

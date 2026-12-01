@@ -20,6 +20,8 @@ export default function OptionCard({ option, letter, delay, state, onClick }) {
   const faded = state === "wrong" || state === "muted";
   const isImage = option.kind === "image";
   const contain = isImage && option.fit === "contain";
+  // Bandeiras: mesma moldura 3:2 para todas, a maior que cabe no espaço, preenchida (cover).
+  const isFlag = isImage && option.fit === "flag";
   const caption = tx(option.caption);
   const name = caption ?? tx(option.alt) ?? option.text;
   const suffix = state === "correct" ? ` — ${t.isCorrect}` : state === "wrong" ? ` — ${t.yourAnswer}` : "";
@@ -37,9 +39,10 @@ export default function OptionCard({ option, letter, delay, state, onClick }) {
         className={`relative grid w-full grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] place-items-center overflow-hidden ${caption ? "aspect-[4/3]" : "aspect-square"} ${
           option.plate
             ? "bg-white px-3 pt-[42px] pb-3 md:px-4 md:pt-[52px] md:pb-4"
-            : contain
+            : contain || isFlag
               ? "px-1 pt-[34px] pb-1 md:pt-[42px]"
               : ""
+        } ${isFlag ? "@container-size" : ""
         } ${MEDIA_STATE_CLASS[state]}`}
       >
         {isImage ? (
@@ -48,8 +51,12 @@ export default function OptionCard({ option, letter, delay, state, onClick }) {
             alt=""
             decoding="async"
             draggable={false}
-            className={`block size-full select-none transition-[filter,opacity] duration-[450ms] ${
-              contain ? "object-contain" : "object-cover"
+            className={`block select-none transition-[filter,opacity] duration-[450ms] ${
+              isFlag
+                ? "aspect-3/2 w-[min(100cqw,150cqh)] object-cover"
+                : contain
+                  ? "size-full object-contain"
+                  : "size-full object-cover"
             } ${faded ? "opacity-50 grayscale" : ""}`}
           />
         ) : (
