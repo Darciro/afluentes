@@ -17,7 +17,7 @@ const QUIZ_ASSETS = "/quiz-assets";
  * O service worker guarda as fotos por URL por 1 ano (CacheFirst): ao trocar uma foto
  * mantendo o nome do arquivo, aumente este número para os aparelhos baixarem a nova.
  */
-const QUIZ_ASSETS_VERSION = 4;
+const QUIZ_ASSETS_VERSION = 5;
 
 /*
  * Opções: foto ("cover"), bandeira ("flag": moldura 3:2 igual para todas, com legenda), logotipo
@@ -168,7 +168,7 @@ export const DEFAULT_QUESTIONS = [
     options: [
       flag("q10-a.png", "Alemanha", "Germany"),
       flag("q10-b.png", "Japão", "Japan"),
-      flag("q10-c.png", "Suíça", "Switzerland"),
+      flag("q10-c.png", "Dinamarca", "Denmark"),
       flag("q10-d.png", "Reino Unido", "United Kingdom"),
     ],
     correct: 0,
